@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure Static Web App Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0078d4, #50e6ff);
+      color: #1b1b1b;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; color: #0078d4; }
+    p { margin: 8px 0; }
+    .muted { color: #666; font-size: .9rem; }
+    button {
+      margin-top: 16px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 6px;
+      background: #0078d4;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #005a9e; }
+    #count { font-size: 2rem; font-weight: bold; margin: 12px 0 0; }
+    ul { text-align: left; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Pozdrav sa Azure-a!</h1>
+    <p>Ova stranica je hostovana na <strong>Azure Static Web Apps</strong>.</p>
+
+    <ul>
+      <li>Statički sadržaj (HTML, CSS, JS)</li>
+      <li>Globalna distribucija i besplatan HTTPS</li>
+      <li>Automatski deploy preko GitHub Actions</li>
+    </ul>
+
+    <p id="count">0</p>
+    <button id="btn">Klikni me</button>
+
+    <p class="muted" id="time"></p>
+    <p class="muted" id="host"></p>
+  </main>
+
+  <script>
+    let count = 0;
+    document.getElementById('btn').addEventListener('click', () => {
+      count++;
+      document.getElementById('count').textContent = count;
+    });
+
+    function updateTime() {
+      document.getElementById('time').textContent =
+        'Trenutno vrijeme: ' + new Date().toLocaleString('bs-BA');
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    document.getElementById('host').textContent = 'Host: ' + location.hostname;
+  </script>
+</body>
+</html>
